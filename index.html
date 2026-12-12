@@ -3,79 +3,293 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Navi — Portail d'applications, jeux et outils</title>
+  <title>Navi — Bienvenue dans votre espace numérique</title>
   <meta name="description" content="Accédez à l'écosystème Navi : moteur de recherche privé, navigation GPS, météo spatiale et assistant IA.">
   <link rel="canonical" href="https://github.io">
+  <!-- Collez votre balise Google Search Console juste en dessous si vous l'avez déjà -->
+  
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
+  
   <style>
+    :root {
+      --bg-gradient: linear-gradient(135deg, #f8fafc 0%, #eff6ff 50%, #f5f3ff 100%);
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --card-bg: rgba(255, 255, 255, 0.9);
+      --border-light: rgba(226, 232, 240, 0.8);
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+    }
+
+    * { box-sizing: border-box; }
+
     body {
-      font-family: system-ui, -apple-system, sans-serif;
-      background-color: #0f172a;
-      color: #f8fafc;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background: var(--bg-gradient);
+      color: var(--text-main);
       margin: 0;
-      padding: 2rem 1rem;
+      min-height: 100vh;
       display: flex;
       flex-direction: column;
       align-items: center;
+      padding: 3rem 1.5rem;
     }
+
     header {
       text-align: center;
-      max-width: 600px;
-      margin-bottom: 3rem;
+      max-width: 680px;
+      margin-bottom: 2.5rem;
     }
-    h1 { font-size: 2.5rem; margin-bottom: 0.5rem; }
-    p.subtitle { color: #94a3b8; font-size: 1.1rem; }
+
+    .badge {
+      display: inline-block;
+      background: #dbeafe;
+      color: #1e40af;
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 0.4rem 1rem;
+      border-radius: 999px;
+      margin-bottom: 1rem;
+      letter-spacing: 0.02em;
+    }
+
+    h1 {
+      font-size: clamp(2.2rem, 5vw, 3.2rem);
+      font-weight: 800;
+      margin: 0 0 1rem 0;
+      background: linear-gradient(135deg, #0f172a 0%, #2563eb 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      line-height: 1.15;
+    }
+
+    p.subtitle {
+      color: var(--text-muted);
+      font-size: 1.15rem;
+      line-height: 1.6;
+      margin: 0;
+    }
+
+    /* Filtres */
+    .filters {
+      display: flex;
+      gap: 0.75rem;
+      margin-bottom: 2.5rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .filter-btn {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      color: var(--text-muted);
+      padding: 0.55rem 1.2rem;
+      border-radius: 999px;
+      font-family: inherit;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .filter-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+    }
+
+    /* Grille de cartes */
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 1.5rem;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.75rem;
       width: 100%;
-      max-width: 900px;
+      max-width: 980px;
     }
+
     .card {
-      background: #1e293b;
-      border: 1px solid #334155;
-      border-radius: 12px;
-      padding: 1.5rem;
+      background: var(--card-bg);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border-light);
+      border-radius: 20px;
+      padding: 1.75rem;
       text-decoration: none;
       color: inherit;
-      transition: transform 0.2s, border-color 0.2s;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.05);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
     }
+
     .card:hover {
-      transform: translateY(-4px);
-      border-color: #38bdf8;
+      transform: translateY(-6px);
+      box-shadow: 0 20px 30px -10px rgba(37, 99, 235, 0.15);
+      border-color: #93c5fd;
     }
-    .card h2 { margin-top: 0; color: #38bdf8; font-size: 1.3rem; }
-    .card p { color: #cbd5e1; font-size: 0.95rem; line-height: 1.5; margin-bottom: 0; }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1.25rem;
+    }
+
+    .icon-box {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+    }
+
+    .icon-blue { background: #dbeafe; }
+    .icon-green { background: #dcfce7; }
+    .icon-amber { background: #fef3c7; }
+    .icon-purple { background: #f3e8ff; }
+
+    .tag {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 0.3rem 0.7rem;
+      border-radius: 8px;
+      background: #f1f5f9;
+      color: #475569;
+    }
+
+    .card h2 {
+      margin: 0 0 0.6rem 0;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .card p {
+      color: var(--text-muted);
+      font-size: 0.96rem;
+      line-height: 1.6;
+      margin: 0 0 1.5rem 0;
+      flex-grow: 1;
+    }
+
+    .card-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .card:hover .card-link {
+      text-decoration: underline;
+    }
+
+    footer {
+      margin-top: 4rem;
+      text-align: center;
+      color: #64748b;
+      font-size: 0.9rem;
+    }
   </style>
 </head>
 <body>
 
   <header>
-    <h1>Navi</h1>
-    <p class="subtitle">Toutes vos applications, jeux et outils réunis au même endroit.</p>
+    <span class="badge">✨ Bienvenue sur Navi</span>
+    <h1>Votre espace d'applications et de jeux</h1>
+    <p class="subtitle">Explorez, naviguez et créez en toute simplicité grâce à vos outils réunis au même endroit.</p>
   </header>
 
+  <div class="filters">
+    <button class="filter-btn active" onclick="filterCards('all', this)">Tout voir</button>
+    <button class="filter-btn" onclick="filterCards('app', this)">Applications & Outils</button>
+    <button class="filter-btn" onclick="filterCards('jeu', this)">Jeux (Bientôt)</button>
+  </div>
+
   <main class="grid">
-    <a href="https://base44.app" class="card" target="_blank" rel="noopener">
-      <h2>Navi Recherche</h2>
-      <p>Un outil de recherche privé et ciblé pour explorer votre base de connaissances sans distractions.</p>
+    <!-- Navi Recherche -->
+    <a href="https://base44.app" class="card" data-category="app" target="_blank" rel="noopener">
+      <div>
+        <div class="card-top">
+          <div class="icon-box icon-blue">🔍</div>
+          <span class="tag">Recherche</span>
+        </div>
+        <h2>Navi Recherche</h2>
+        <p>Un outil de recherche privé et ciblé pour explorer votre base de connaissances sans distractions.</p>
+      </div>
+      <span class="card-link">Ouvrir l'outil →</span>
     </a>
 
-    <a href="https://base44.app" class="card" target="_blank" rel="noopener">
-      <h2>Navi-Route</h2>
-      <p>Assistant de navigation GPS dynamique pour visualiser vos itinéraires et suivre vos trajets en temps réel.</p>
+    <!-- Navi-Route -->
+    <a href="https://base44.app" class="card" data-category="app" target="_blank" rel="noopener">
+      <div>
+        <div class="card-top">
+          <div class="icon-box icon-green">🧭</div>
+          <span class="tag">Navigation</span>
+        </div>
+        <h2>Navi-Route</h2>
+        <p>Assistant de navigation GPS dynamique pour visualiser vos itinéraires et suivre vos trajets en temps réel.</p>
+      </div>
+      <span class="card-link">Lancer le GPS →</span>
     </a>
 
-    <a href="https://base44.app" class="card" target="_blank" rel="noopener">
-      <h2>Navi-Météo</h2>
-      <p>Suivez les conditions météo locales, les rythmes célestes et la trajectoire des satellites en direct.</p>
+    <!-- Navi-Météo -->
+    <a href="https://base44.app" class="card" data-category="app" target="_blank" rel="noopener">
+      <div>
+        <div class="card-top">
+          <div class="icon-box icon-amber">🌤️</div>
+          <span class="tag">Météo & Espace</span>
+        </div>
+        <h2>Navi-Météo</h2>
+        <p>Suivez les conditions météo locales, les rythmes célestes et la trajectoire des satellites en direct.</p>
+      </div>
+      <span class="card-link">Observer le ciel →</span>
     </a>
 
-    <a href="https://base44.app" class="card" target="_blank" rel="noopener">
-      <h2>Navi-IA</h2>
-      <p>Votre assistant intelligent intégré à l'écosystème Navi.</p>
+    <!-- Navi-IA -->
+    <a href="https://base44.app" class="card" data-category="app" target="_blank" rel="noopener">
+      <div>
+        <div class="card-top">
+          <div class="icon-box icon-purple">🤖</div>
+          <span class="tag">Intelligence Artificielle</span>
+        </div>
+        <h2>Navi-IA</h2>
+        <p>Votre assistant intelligent</p>
+      </div>
+      <span class="card-link">Discuter avec l'IA →</span>
     </a>
   </main>
+
+  <footer>
+    <p>© 2026 Écosystème Navi — Créé par lafamiliasavoia</p>
+  </footer>
+
+  <script>
+    function filterCards(category, btn) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      document.querySelectorAll('.card').forEach(card => {
+        if (category === 'all' || card.dataset.category === category) {
+          card.style.display = 'flex';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+  </script>
 
 </body>
 </html>

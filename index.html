@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Navi — Bienvenue dans votre espace numérique</title>
   <meta name="description" content="Accédez à l'écosystème Navi : moteur de recherche privé, navigation GPS, météo spatiale et assistant IA.">
-  <link rel="canonical" href="https://github.io">
   <!-- Collez votre balise Google Search Console juste en dessous -->
   
   <link rel="preconnect" href="https://googleapis.com">
@@ -125,6 +124,7 @@
       justify-content: space-between;
       box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.05);
       transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+      cursor: pointer;
     }
 
     .card:hover {
@@ -217,7 +217,7 @@
 
   <main class="grid">
     <!-- Navi Recherche -->
-    <a href="https://base44.app" class="card" data-category="app">
+    <div class="card" data-category="app" onclick="ouvrirApp('navi-1')">
       <div>
         <div class="card-top">
           <div class="icon-box icon-blue">🔍</div>
@@ -227,10 +227,10 @@
         <p>Un outil de recherche privé et ciblé pour explorer votre base de connaissances sans distractions.</p>
       </div>
       <span class="card-link">Ouvrir l'outil →</span>
-    </a>
+    </div>
 
     <!-- Navi-Route -->
-    <a href="https://base44.app" class="card" data-category="app">
+    <div class="card" data-category="app" onclick="ouvrirApp('navi-route')">
       <div>
         <div class="card-top">
           <div class="icon-box icon-green">🧭</div>
@@ -240,10 +240,10 @@
         <p>Assistant de navigation GPS dynamique pour visualiser vos itinéraires et suivre vos trajets en temps réel.</p>
       </div>
       <span class="card-link">Lancer le GPS →</span>
-    </a>
+    </div>
 
     <!-- Navi-Météo -->
-    <a href="https://base44.app" class="card" data-category="app">
+    <div class="card" data-category="app" onclick="ouvrirApp('navi-meteo')">
       <div>
         <div class="card-top">
           <div class="icon-box icon-amber">🌤️</div>
@@ -253,10 +253,10 @@
         <p>Suivez les conditions météo locales, les rythmes célestes et la trajectoire des satellites en direct.</p>
       </div>
       <span class="card-link">Observer le ciel →</span>
-    </a>
+    </div>
 
     <!-- Navi-IA -->
-    <a href="https://base44.app" class="card" data-category="app">
+    <div class="card" data-category="app" onclick="ouvrirApp('navi-ia-1')">
       <div>
         <div class="card-top">
           <div class="icon-box icon-purple">🤖</div>
@@ -266,14 +266,18 @@
         <p>Votre assistant intelligent intégré à l'écosystème Navi pour vous accompagner au quotidien.</p>
       </div>
       <span class="card-link">Discuter avec l'IA →</span>
-    </a>
+    </div>
   </main>
 
   <footer>
-    <p>© 2026 Écosystème Navi — Créé par lafamiliasavoia</p>
+    <p>© 2027 — Créé par Énolam3d</p>
   </footer>
 
   <script>
+    function ouvrirApp(nom) {
+      window.location.href = 'https://' + nom + '.base44.app';
+    }
+
     function filterCards(category, btn) {
       document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
